@@ -1,0 +1,26 @@
+---
+import { navigation, profile } from '../config';
+const current = Astro.url.pathname;
+const active = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
+---
+<header class="site-header shell">
+  <a class="wordmark" href="/" aria-label={`${profile.name} 首页`}>{profile.name}<span class="wordmark-dot">.</span></a>
+  <div class="header-note">A PERSONAL PUBLICATION</div>
+  <nav class="desktop-nav" aria-label="主导航">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}</nav>
+  <details class="mobile-menu">
+    <summary aria-label="展开或收起导航"><span>Menu</span><span class="menu-glyph" aria-hidden="true">＋</span></summary>
+    <nav aria-label="移动端主导航">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}><span>{item.label}</span><span>{item.chinese}</span></a>)}</nav>
+  </details>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  menu?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+  document.addEventListener('click', event => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', event => {
+    if (event.matches && menu) menu.open = false;
+  });
+</script>

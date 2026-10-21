@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { published } from '../../lib/content';
+const entries = (await published('work')).sort((a,b) => a.data.order-b.data.order);
+---
+<Layout title="Work" description="推荐、检索智能体与计算生物学。Archie 的技术项目和研究案例索引。"><div class="shell archive"><PageIntro number="01" title="Work" chinese="研究与实践" description="把复杂的问题拆开，把想法放进真实的系统。这里收录技术项目与科研探索，记录方法，也记录取舍。"/><div class="archive-topline"><span>{String(entries.length).padStart(2,'0')} PROJECT STUDIES</span><span>Research meets engineering</span></div><div class="work-grid work-archive">{entries.map((entry,index) => <WorkCard entry={entry} index={index}/>)}</div><aside class="content-notice">编者注：当前三个案例是展示结构的示例，尚未填入个人职责、实验结果或项目链接。示意图用于解释主题，不代表已实现的系统。</aside><div class="archive-bottom"><p>完整经历与技能，请见个人介绍。</p><a class="text-link" href="/about/#cv">About & CV ↗</a></div></div></Layout>

@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import NoteList from '../../components/NoteList.astro';
+import { published } from '../../lib/content';
+const entries = await published('notes');
+const tags = [...new Set(entries.flatMap(e => e.data.tags))];
+---
+<Layout title="Notes" description="技术笔记、阅读与个人思考。一份缓慢更新的文字目录。"><div class="shell archive"><PageIntro number="02" title="Notes" chinese="纸上思绪" description="写下来，是为了把问题看得更清楚。关于技术、阅读，与那些还没有标准答案的事情。"/><div class="notes-directory"><aside class="notes-sidebar"><p class="eyebrow">IN THIS NOTEBOOK</p><p class="sidebar-serif">An index of<br/><em>unfinished thoughts.</em></p><div class="tag-index">{tags.map(tag => <span>{tag}</span>)}</div><p class="small muted">当前为示例文章。日期用于演示编排，不代表真实发布记录。</p></aside><div><div class="archive-topline"><span>ALL NOTES / {String(entries.length).padStart(2,'0')}</span><span>最新在前 ↓</span></div><NoteList entries={entries}/></div></div></div></Layout>

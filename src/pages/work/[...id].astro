@@ -1,0 +1,13 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { published } from '../../lib/content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+export async function getStaticPaths() {
+  return (await published('work')).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout {...entry.data} section="Work" sectionHref="/work/" kind={entry.data.area} headings={headings}><div slot="visual" class="project-detail-visual"><ProjectVisual kind={entry.data.diagram} large/><div class="project-caption"><span>{entry.data.subtitle}</span><span>{entry.data.status} / 概念示意图</span></div></div><Content /></ArticleLayout>
