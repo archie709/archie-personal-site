@@ -1,10 +1,118 @@
-# Archie — Personal Website V1
+# Archie Xiao · 个人网站 V2
 
-一本安静的个人出版物：用于求职，也收录思考、阅读与生活记录。基于现有 **Astro 7.4.1**，默认全静态输出，无数据库、后端、React、Tailwind 或 UI 库。
+基于现有 Astro 7.4.1 项目重构。以中文为默认语言，支持 English 和日本語；主要页面只有首页、思考。全站静态构建，无 React、UI 库、数据库或服务端功能。
 
-## 本地开发
+## 目录与路由
 
-需要 Node.js >= 22.22.0。首次拉取后执行 `npm ci`。
+```text
+src/
+  config.ts                 姓名、公开联系方式、简历路径、站点地址
+  i18n.ts                   三语言界面文案、教育经历、简介与路由函数
+  data/projects.ts          三语言项目简介、方法、成果与真实链接
+  content.config.ts         thoughts 字段验证
+  content/thoughts/
+    zh/                     中文文章；目前只有两篇草稿
+    en/                     仅放实际完成的英文文章
+    ja/                     仅放实际完成的日文文章
+  lib/
+    content.ts              查询、日期格式化、翻译关联与重复字段检查
+    publication.mjs         统一公开规则及文章语言切换
+  components/               Header、Footer、HomePage、ThoughtsPage、ThoughtList
+  layouts/                  全站元信息与 680px 文章阅读布局
+  pages/                    静态路由、404、sitemap.xml、robots.txt
+  styles/global.css         响应式排版与三语言系统字体
+public/
+  cv/                       正式简历 PDF
+  favicon.svg
+  _redirects                Cloudflare Pages 旧链接永久重定向
+archive/v1/
+  content/                  原九篇 Markdown，保留原始内容及元信息
+  assets/images/            旧示例插画及社交图片，不公开输出
+scripts/
+  check-site.mjs            构建后的页面、链接、语言、SEO 和草稿检查
+  publication.test.mjs      发布规则与翻译回退单元测试
+  check-content.mjs         临时内容及简历文件的完整构建测试
+```
+
+| 页面 | 中文 | English | 日本語 |
+| --- | --- | --- | --- |
+| 首页 | / | /en/ | /ja/ |
+| 思考列表 | /thoughts/ | /en/thoughts/ | /ja/thoughts/ |
+| 文章 | /thoughts/[id]/ | /en/thoughts/[id]/ | /ja/thoughts/[id]/ |
+
+文章 URL 使用元信息中的 `id`，不依赖文件名。`404.html`、`sitemap.xml`、`robots.txt` 是辅助输出。
+
+## 修改个人信息
+
+- `src/config.ts`：姓名、邮箱、GitHub。未知联系方式保留空字符串，不会生成虚假链接。配置公开地址时请使用你确认愿意公开的联系方式。
+- `src/i18n.ts`：简介、教育、兴趣与所有界面文案。三个语言对象字段对应，修改事实时同步更新各语言；英文、日文不必逐句直译。
+- `src/data/projects.ts`：三个项目的说明、方法、成果和链接。当前没有已确认的实测指标，页面明确显示材料待补充；请仅填真实完成的工作和可核验的结果。
+- 项目的 `links` 可添加 `{ label: '代码仓库', href: 'https://实际项目地址' }`，并为各语言填写自然的链接名称。
+- 暂无真实照片，首页仅显示有说明的占位框。提供照片后可修改 HomePage 中的该区域，用真实图片和准确的替代文本替换。
+
+## 添加中文文章
+
+在 `src/content/thoughts/zh/` 新建 Markdown 文件，例如 `my-new-thought.md`：
+
+```yaml
+---
+id: my-new-thought
+title: 你的真实标题
+description: 用一句话概括文章内容。
+language: zh
+draft: true
+tags: []
+translationKey: my-new-thought
+---
+```
+
+然后在元信息下写正文。草稿不需要日期。准备发表时，将 `draft` 改为 `false`，并添加真实的 `date: "YYYY-MM-DD"`。可选 `updated` 为实际更新日期，不能早于发布日期。建议日期字符串加引号，避免 YAML 时间戳自动转换；日期按 UTC 解释，显示按对应语言格式化。
+
+- `id` 必须是小写字母、数字与连字符组成的单层 slug，在同语言内唯一。
+- `translationKey` 是一篇文章的稳定跨语言标识；同语言内不能重复。
+- 语言必须与目录一致；缺少真实发布日期的非草稿会阻止构建。
+- 默认 `draft: true`。草稿、无日期文章、未来日期文章不会生成公开详情页，也不进入首页、列表、hreflang 或 sitemap。
+- 到了未来发布日期仍需重新构建才会公开；这是静态网站，不会自动定时发布。
+- 支持 Markdown 标题、引用、图片、列表、链接、代码块和表格。建议文章正文从二级标题开始。图片放在 public 的独立目录，并写准确替代文本。
+- 原站未配置数学公式插件，本次未额外加入依赖；原始 LaTeX 语法不会自动转为排版公式。
+
+目前两篇计划文章仅有用户提供的主题说明，均为草稿，未填写发布日期。
+
+## 添加英文与日文翻译
+
+文章翻译完成后，在 `en/` 或 `ja/` 添加独立 Markdown：
+
+```yaml
+---
+id: a-natural-english-slug
+title: Your finished English title
+description: A concise description of the finished article.
+language: en
+draft: true
+tags: []
+translationKey: my-new-thought
+---
+```
+
+与中文原文共享 `translationKey`，各语言 `id` 可以不同。翻译有独立的真实发布日期和草稿状态。不要创建空白翻译副本或用中文原文充当英文、日文内容。
+
+原生语言菜单用于手机和电脑，也支持键盘和 Escape 关闭。首页切到对应首页，列表切到对应列表；文章切到实际公开的对应翻译，缺译、草稿或尚未到发布日期时回到目标语言的思考列表。SEO alternate 只包含实际公开的文章版本。
+
+## 上传三种语言简历
+
+文件名与默认映射如下：
+
+| 语言 | 放置路径 | 下载 URL |
+| --- | --- | --- |
+| 中文 | public/cv/archie-cv-zh.pdf | /cv/archie-cv-zh.pdf |
+| 英文 | public/cv/archie-cv-en.pdf | /cv/archie-cv-en.pdf |
+| 日文 | public/cv/archie-cv-ja.pdf | /cv/archie-cv-ja.pdf |
+
+映射位于 `src/config.ts` 的 `cvPaths`。每种语言独立检查文件是否存在，缺失时显示禁用按钮与本地化说明，不生成 404 下载链接，也不以其他语言 PDF 替代。上传后重新构建；开发服务器运行时若未即时更新，可刷新或重启后台服务器。
+
+## 本地预览
+
+保留原 Node.js 要求：>=22.22.0。首次拉取运行 `npm ci`。
 
 ```sh
 npm run dev -- --background
@@ -13,150 +121,62 @@ npm run astro -- dev logs
 npm run astro -- dev stop
 ```
 
-使用启动输出的 Local URL（端口占用时会自动递增），不要假定一定是 4321。开发服务器必须用后台模式启动。
+使用启动输出的 Local URL，端口占用时可能变化。不要在前台启动 dev。开发服务器不模拟 Cloudflare 的 `_redirects` 规则。
 
 ```sh
 npm run build
 npm test
+npm run test:content
+npm run preview
 ```
 
-构建产物在 `dist/`。`npm test` 检查构建后的 15 个页面、站内链接、锚点、图片、标题和描述；修改页面后先重新构建。测试中的 `required` 列表包含 V1 示例详情页，删除或重命名这些示例时需同步调整 `scripts/check-site.mjs`。这不是 TypeScript 类型检查器。
+`npm test` 检查已构建的 dist，请先构建。检查脚本不等同于 TypeScript 类型检查器。
 
-## 页面与文件
+`npm run test:content` 会创建明确标注为测试用途的临时文章及必要时的英文 PDF 占位文件，构建并验证不同 slug 的翻译、缺译回退、草稿与未来文章隔离、排序、Markdown 详情、SEO、简历可用分支和非法元信息。测试通过或失败都会在 finally 中清除自己创建的文件，并按原环境重建真实站点；不要与其他构建或手动编辑测试文件同时运行。测试文件使用独占创建，不会覆盖已有正式简历。若进程被强制结束，检查名称含 `test-fixture-` 的文章，并确认 PDF 是否为正式文件后再手动清理和重建。
 
-| 页面 | 路径 | 内容来源 |
-| --- | --- | --- |
-| Home | `/` | `src/pages/index.astro`，自动读取 featured 条目 |
-| Work | `/work/`、`/work/{id}/` | `src/content/work/*.md` |
-| Notes | `/notes/`、`/notes/{id}/` | `src/content/notes/*.md` |
-| Journal | `/journal/`、`/journal/{id}/` | `src/content/journal/*.md` |
-| About | `/about/` | `src/pages/about.astro` 与 `src/config.ts` |
-| 404 | `/404.html` | `src/pages/404.astro` |
+## SEO 与正式域名
 
-- `src/content.config.ts`：Content Collections 字段校验，使用 `glob()` loader。
-- `src/lib/content.ts`：统一隐藏草稿、日期排序与格式化。
-- `src/layouts/`：全站 SEO、阅读布局与文章目录。
-- `src/components/`：导航、页脚、项目示意图与列表组件。
-- `src/styles/global.css`：颜色、字体、排版、断点与减弱动效设置。
-- `public/images/`：随站提供的本地 SVG 插画与社交分享 PNG。
+构建环境优先读取 `PUBLIC_SITE_URL`，其次读取 Cloudflare 的 `CF_PAGES_URL`。建议在现有 Cloudflare Pages 项目中设置 `PUBLIC_SITE_URL` 为实际正式域名（包含 https://），避免预览域名成为 canonical。
 
-## 首先更新个人信息
-
-修改 `src/config.ts` 中的 `profile`：姓名、技术身份、简介、城市、邮箱、GitHub、教育经历、技能与兴趣。初版身份和简介是可编辑的方向性文案；请根据真实背景确认。
-
-邮箱、GitHub、学校、技能和 CV 未知时保持空值；页面会显示「待补充」，不会生成假链接。
-
-```ts
-education: [
-  { school: '真实学校名称', degree: '真实学位与专业', period: '真实起止时间', detail: '可选说明' },
-],
-skills: [
-  { category: '语言与工具', items: ['实际使用过的工具'] },
-],
-```
-
-将正式简历放入 `public/files/archie-cv.pdf`，然后将 `profile.cv` 设置为 `/files/archie-cv.pdf`。已有 CV 时 About 显示下载；未配置时首页、页脚的 CV 入口定位到 About 的说明区。
-
-## 新增 Notes
-
-新建 `src/content/notes/your-note.md`。文件名就是页面 ID，建议使用小写英文与连字符。
-
-```md
----
-title: 一篇真实笔记的标题
-description: 一两句话介绍这篇文章。
-date: 2026-10-21
-tags: [技术, 阅读]
-category: Technical Notes
-featured: true
-draft: false
-sample: false
----
-
-## 从这里开始
-
-直接写 Markdown。二级标题会自动成为详情页目录。
-```
-
-`date` 使用 `YYYY-MM-DD`。列表按日期倒序；首页最多显示三篇 `featured: true` 的 Notes。
-
-通用字段：`title`、`description`、`date` 必填；`tags` 默认空，`featured`、`draft`、`sample` 默认 false。`draft: true` 同时隐藏列表与详情页，不会被静态输出。`sample: true` 会显示示例提示。真实文章完成后改成 false。
-
-## 编辑 Work
-
-三个示例已建立独立 Markdown 文件：MiniTIGER、Agentic Search、Computational Biology。请替换为真实项目背景、时间、职责、方法、结果、反思与资源。
-
-Work 额外字段：
-
-```yaml
-subtitle: 项目中文副标题
-order: 1
-area: Recommender Systems
-status: 已完成 / 进行中 / 案例框架
-# recommendation、search、biology 三选一
-diagram: recommendation
-```
-
-按 `order` 升序排列。首页展示最多三个精选项目。正文保留 `## Overview`、`## Approach`、`## Results`、`## Reflections`、`## Resources` 五个部分。用 Markdown 链接添加真实仓库、报告或论文；没有证据的成果与指标保持空缺。
-
-项目图是主题概念示意，不代表已经实现的架构。确认实际实现后，可修改 `ProjectVisual.astro` 或在 Markdown 中加入真实架构图。
-
-## 新增 Journal 与照片
-
-普通日志使用 `kind: entry`；Photo Essay 使用 `kind: photo-essay`。两种形式都支持 Markdown 正文；Photo Essay 额外展示错落式 gallery。
-
-```md
----
-title: 一次行走
-description: 这段记录的一句话简介。
-date: 2026-10-21
-tags: [旅行, 摄影]
-kind: photo-essay
-featured: true
-sample: false
-cover: /images/my-trip/cover.webp
-coverAlt: 照片中实际可见的场景，供无法看到图片的人阅读
-coverCaption: 真实地点与图注
-location: 真实地点（可选）
-gallery:
-  - src: /images/my-trip/detail.webp
-    alt: 对这张照片的具体描述
-    caption: 独立图注
----
-
-写下你的真实记录。
-```
-
-图片文件放在 `public/images/my-trip/`，引用时不带 `public`。`cover` 和 `gallery.src` 必须以 `/images/` 开头。建议上传已压缩的 WebP/JPEG，长边约 1600–2000px，保持合理体积。列表会裁切封面；详情图集也会裁切，可在 CSS 中调整 `aspect-ratio` 和 `object-position`。Markdown 正文中的图片保留原始比例。
-
-普通日志省略 gallery 即可。首页显示最近两篇精选 Journal。当前山野、窗边、海岸插画和文章都是明确标注的占位示例，不是个人实拍或真实旅程。
-
-## 视觉与可访问性
-
-配色为纸白 `#F7F4EE`、炭黑 `#2E2A26`、灰绿 `#6F7F72`、木棕 `#9B806B`。正文和小字使用更深的辅助颜色保持可读性。英文标题使用本地系统衬线字体，中文正文使用系统无衬线字体，无远程字体请求。
-
-支持键盘焦点、跳至正文、语义标题、图片替代文本；移动菜单用原生 details/summary，无脚本仍可展开与导航。JavaScript 增强 Escape 关闭、点击外部关闭与桌面断点复位。`prefers-reduced-motion` 会关闭淡入、平滑滚动与过渡。
-
-## SEO 与将来发布前的配置
-
-每页有独立标题、description、Open Graph、社交卡片、语言和 theme-color。404 不索引。实际域名尚未确定时不输出虚构 canonical。
-
-将来准备发布时在本地 `.env` 或构建环境设置：
+本地可创建被 Git 忽略的 `.env`，填写：
 
 ```dotenv
-PUBLIC_SITE_URL=https://你的真实域名
+PUBLIC_SITE_URL=https://你的真实正式域名
 ```
 
-设置后重新构建，canonical 和分享图片使用绝对地址。`public/images/social.png` 是 1200×630 的默认分享图，源文件为 `social.svg`。修改源图后可用已安装的 Sharp 重新导出：
+不要复制占位域名直接发布。没有可用的真实站点地址时，构建会提示，页面不输出虚构 canonical/hreflang，sitemap 暂为空。设置后重新构建，首页与列表具备三语言 alternate，文章只关联真实公开翻译。404、草稿、归档和旧链接不进 sitemap；robots.txt 在有站点地址时声明 sitemap。
+
+## 旧内容与链接
+
+原有九篇文件均带有 `sample: true`，已检查并完整归档，不作为正式发表内容迁入思考集合。原占位插画也已保留在非公开归档内。工作提纲中未证实的建议方法没有转成已完成项目声明。
+
+`public/_redirects` 保留旧链接兼容：
+
+- About 到首页。
+- Work 列表到首页项目区，三个项目详情到对应项目锚点。
+- Notes、Journal 列表与旧详情到思考列表。
+
+这些是 Cloudflare Pages 的永久重定向规则；本地测试检查规则和目标存在，真正的 HTTP 301 行为由 Cloudflare Pages 提供。
+
+## GitHub 与 Cloudflare Pages
+
+继续使用现有 GitHub 仓库与 Cloudflare Pages 项目：
+
+- Build command：`npm run build`
+- Output directory：`dist`
+- 静态输出，不添加服务器适配器。
+- Node 版本要求及 Windows 内容加载兼容处理保持原样。
+
+本次任务不提交、不推送、不部署。你审阅本地修改并确认真实资料后，可手动执行：
 
 ```sh
-node -e "import('sharp').then(async({default:s})=>{await s('public/images/social.svg').png().toFile('public/images/social.png')})"
+git diff
+git status
+git add .
+git commit -m "Refactor personal site to V2"
+git push
 ```
 
-Journal 如果使用 SVG 占位图，会自动回退到默认 PNG 分享图；换成真实 JPEG/WebP 后会用封面分享。当前阶段不含部署、账号注册或域名购买。
+推送前检查暂存区，避免提交不打算公开的文件。推送到现有 Cloudflare Pages 监听的分支后，由原 GitHub 集成自动构建与部署；不需要改变远程地址或重新创建 Pages 项目。
 
-## Astro 7 / Windows 兼容说明
-
-本机 Astro 7.4.1 / Vite 8 内容配置加载时，会将 YAML 与 picomatch 的 CommonJS 入口作为 ESM 执行，出现 `require is not defined`。`astro.config.mjs` 内的极小 Vite bridge 让 Node 读取这两个原始依赖，并向模块运行器暴露导出；未修改 node_modules，也未添加业务依赖。未来升级后如不再复现，可移除 bridge 并重新运行完整构建与站点检查。
-
-参考：[Content Collections](https://docs.astro.build/en/guides/content-collections/)、[路由](https://docs.astro.build/en/guides/routing/)、[Astro 组件](https://docs.astro.build/en/basics/astro-components/)、[样式](https://docs.astro.build/en/guides/styling/)。
+官方参考：[路由](https://docs.astro.build/en/guides/routing/)、[国际化](https://docs.astro.build/en/guides/internationalization/)、[内容集合](https://docs.astro.build/en/guides/content-collections/)、[组件](https://docs.astro.build/en/basics/astro-components/)、[样式](https://docs.astro.build/en/guides/styling/)。

@@ -1,0 +1,9 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { publishedThoughts, type Thought } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await publishedThoughts('zh')).map(entry => ({ params: { slug: entry.data.id }, props: { entry } }));
+}
+interface Props { entry: Thought }
+---
+<ArticleLayout entry={Astro.props.entry} />

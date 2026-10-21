@@ -1,0 +1,7 @@
+---
+import ThoughtsPage from '../../../components/ThoughtsPage.astro';
+import type { Language } from '../../../i18n';
+export function getStaticPaths() { return ['en', 'ja'].map(lang => ({ params: { lang } })); }
+const language = Astro.params.lang as Language;
+---
+<ThoughtsPage language={language} />

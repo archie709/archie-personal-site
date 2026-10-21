@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = path.resolve('dist');
-const required = ['index.html', 'work/index.html', 'notes/index.html', 'journal/index.html', 'about/index.html', 'work/minitiger/index.html', 'work/agentic-search/index.html', 'work/computational-biology/index.html', 'notes/building-a-baseline/index.html', 'journal/where-the-mountains-begin/index.html', 'journal/an-ordinary-afternoon/index.html', '404.html'];
+const required = ['index.html', 'en/index.html', 'ja/index.html', 'thoughts/index.html', 'en/thoughts/index.html', 'ja/thoughts/index.html', '404.html'];
 for (const file of required) {
   assert.ok(await stat(path.join(root, file)).catch(() => false), `Missing required page: ${file}`);
 }
@@ -33,3 +33,60 @@ for (const file of files) {
   }
 }
 console.log(`Verified ${files.length} HTML pages and ${checked} local links/assets/fragments.`);
+
+const read = file => readFile(path.join(root, file), 'utf8');
+const sitemap = await read('sitemap.xml');
+const redirects = await read('_redirects');
+const languageRoutes = [
+  { prefix: '', lang: 'zh-CN', home: '首页', thoughts: '思考', unavailable: '中文简历暂不可用', cv: 'zh' },
+  { prefix: 'en/', lang: 'en', home: 'Home', thoughts: 'Thoughts', unavailable: 'English CV not yet available', cv: 'en' },
+  { prefix: 'ja/', lang: 'ja', home: 'ホーム', thoughts: '思索', unavailable: '日本語の履歴書は準備中です', cv: 'ja' },
+];
+for (const route of languageRoutes) {
+  for (const page of ['index.html', 'thoughts/index.html']) {
+    const html = await read(route.prefix + page);
+    assert.ok(html.includes(`<html lang="${route.lang}">`), `Incorrect lang: ${route.prefix}${page}`);
+    assert.ok(html.includes(`href="/${route.prefix}">${route.home}`) || html.includes(`href="/${route.prefix}" aria-current="page">${route.home}`));
+    assert.match(html, /<details class="language-menu">/, 'Native language menu required');
+    assert.doesNotMatch(html, /href="\/(work|notes|journal|about)\//, 'Old navigation remains');
+    for (const target of languageRoutes) {
+      assert.ok(html.includes(`href="/${target.prefix}${page === 'index.html' ? '' : 'thoughts/'}"`), 'Wrong language destination');
+    }
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/);
+    if (canonical) {
+      assert.equal(new URL(canonical[1]).pathname, `/${route.prefix}${page === 'index.html' ? '' : 'thoughts/'}`);
+      assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 4);
+      assert.ok(sitemap.includes(`<loc>${canonical[1]}</loc>`));
+    } else {
+      assert.doesNotMatch(html, /hreflang=/);
+      assert.doesNotMatch(sitemap, /<url>/);
+    }
+  }
+  const home = await read(route.prefix + 'index.html');
+  const cvFile = `cv/archie-cv-${route.cv}.pdf`;
+  if (await stat(path.join(root, cvFile)).catch(() => false)) {
+    assert.ok(home.includes(`href="/${cvFile}" download`), `Existing CV is not downloadable: ${route.cv}`);
+  } else {
+    assert.ok(home.includes(route.unavailable));
+    assert.match(home, /<button[^>]*disabled/);
+    assert.ok(!home.includes(`href="/${cvFile}"`), 'Missing CV has a clickable link');
+  }
+}
+for (const draft of ['why-a-personal-website', 'organizing-a-campus-singing-contest']) {
+  assert.equal(await stat(path.join(root, 'thoughts', draft)).catch(() => null), null);
+  assert.ok(!sitemap.includes(draft));
+  for (const file of files) assert.ok(!(await readFile(file, 'utf8')).includes(draft), `Draft leaked into ${file}`);
+}
+for (const [source, target] of [['/about/', '/'], ['/work/', '/#projects'], ['/work/minitiger/', '/#minitiger'], ['/work/agentic-search/', '/#agentic-search'], ['/work/computational-biology/', '/#computational-biology'], ['/notes/*', '/thoughts/'], ['/journal/*', '/thoughts/']]) {
+  assert.ok(redirects.includes(`${source} ${target} 301`), `Missing redirect: ${source}`);
+  const [pathname, anchor] = target.split('#');
+  const targetHTML = await read(path.join(pathname, 'index.html'));
+  if (anchor) assert.ok(targetHTML.includes(`id="${anchor}"`));
+}
+for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const url = new URL(location);
+  assert.ok(await stat(path.join(root, decodeURIComponent(url.pathname), 'index.html')).catch(() => false), `Sitemap points to missing page: ${location}`);
+  assert.doesNotMatch(url.pathname, /^\/(work|notes|journal|about)(\/|$)/);
+}
+assert.match(await read('404.html'), /name="robots" content="noindex, follow"/);
+console.log('Verified localization, language routes, draft isolation, CV availability, redirects and sitemap.');

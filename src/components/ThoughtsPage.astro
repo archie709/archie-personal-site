@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThoughtList from './ThoughtList.astro';
+import { publishedThoughts } from '../lib/content';
+import { dictionary, type Language } from '../i18n';
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = dictionary[language];
+const entries = await publishedThoughts(language);
+---
+<Layout language={language} title={t.thoughts} description={t.thoughtsDescription} kind="thoughts">
+  <section class="shell thoughts-page"><header class="page-intro"><h1>{t.thoughts}</h1><p>{t.thoughtsDescription}</p></header><ThoughtList language={language} entries={entries} /></section>
+</Layout>

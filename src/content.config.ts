@@ -1,21 +1,32 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-const shared = {
-  title: z.string(), description: z.string(), date: z.coerce.date(),
-  tags: z.array(z.string()).default([]), featured: z.boolean().default(false),
-  draft: z.boolean().default(false), sample: z.boolean().default(false),
-};
-const localImage = z.string().startsWith('/images/');
-const work = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
-  schema: z.object({ ...shared, subtitle: z.string(), order: z.number(), area: z.string(), status: z.string(), diagram: z.enum(['recommendation', 'search', 'biology']) }),
+
+// Coercing null/booleans/numbers silently invents dates such as 1970-01-01.
+const realDate = z.union([
+  z.date(),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a real YYYY-MM-DD date')
+    .refine(value => {
+      const parsed = new Date(value);
+      return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+    }, 'Use a valid calendar date')
+    .transform(value => new Date(value)),
+]);
+
+const thoughts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/thoughts' }),
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase slug with hyphens'),
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    language: z.enum(['zh', 'en', 'ja']),
+    date: realDate.optional(),
+    updated: realDate.optional(),
+    draft: z.boolean().default(true),
+    tags: z.array(z.string()).default([]),
+    translationKey: z.string().trim().min(1),
+  }).superRefine((data, ctx) => {
+    if (!data.draft && !data.date) ctx.addIssue({ code: 'custom', path: ['date'], message: 'Published articles require a real publication date' });
+    if (data.updated && data.date && data.updated < data.date) ctx.addIssue({ code: 'custom', path: ['updated'], message: 'Updated date cannot precede publication' });
+  }),
 });
-const notes = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({ ...shared, category: z.string() }),
-});
-const journal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
-  schema: z.object({ ...shared, kind: z.enum(['photo-essay', 'entry']), cover: localImage, coverAlt: z.string(), coverCaption: z.string(), location: z.string().optional(), gallery: z.array(z.object({ src: localImage, alt: z.string(), caption: z.string() })).default([]) }),
-});
-export const collections = { work, notes, journal };
+export const collections = { thoughts };

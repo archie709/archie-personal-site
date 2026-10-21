@@ -1,26 +1,32 @@
 ---
-import { navigation, profile } from '../config';
-const current = Astro.url.pathname;
-const active = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
+import { profile } from '../config';
+import { dictionary, languages, languageNames, homePath, thoughtsPath, type Language } from '../i18n';
+interface Props { language: Language; links: Record<Language, string>; kind: 'home' | 'thoughts' | 'article' }
+const { language, links, kind } = Astro.props;
+const t = dictionary[language];
 ---
 <header class="site-header shell">
-  <a class="wordmark" href="/" aria-label={`${profile.name} 首页`}>{profile.name}<span class="wordmark-dot">.</span></a>
-  <div class="header-note">A PERSONAL PUBLICATION</div>
-  <nav class="desktop-nav" aria-label="主导航">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}</nav>
-  <details class="mobile-menu">
-    <summary aria-label="展开或收起导航"><span>Menu</span><span class="menu-glyph" aria-hidden="true">＋</span></summary>
-    <nav aria-label="移动端主导航">{navigation.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}><span>{item.label}</span><span>{item.chinese}</span></a>)}</nav>
-  </details>
+  <a class="wordmark" href={homePath(language)}>{profile.name}</a>
+  <div class="header-controls">
+    <nav class="main-nav" aria-label={t.navigation}>
+      <a href={homePath(language)} aria-current={kind === 'home' ? 'page' : undefined}>{t.home}</a>
+      <a href={thoughtsPath(language)} aria-current={kind === 'thoughts' ? 'page' : undefined}>{t.thoughts}</a>
+    </nav>
+    <details class="language-menu">
+      <summary aria-label={`${t.chooseLanguage}：${t.currentLanguage}`}>{t.currentLanguage}<span aria-hidden="true"> ▾</span></summary>
+      <nav aria-label={t.chooseLanguage}>
+        {languages.map(lang => <a href={links[lang]} lang={lang === 'zh' ? 'zh-CN' : lang} aria-current={lang === language ? 'true' : undefined}>{languageNames[lang]}</a>)}
+      </nav>
+    </details>
+  </div>
 </header>
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-  menu?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary')?.focus(); }
-  });
-  document.addEventListener('click', event => {
-    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-  });
-  matchMedia('(min-width: 761px)').addEventListener('change', event => {
-    if (event.matches && menu) menu.open = false;
+  document.querySelectorAll<HTMLDetailsElement>('.language-menu').forEach(menu => {
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary')?.focus(); }
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
   });
 </script>

@@ -3,11 +3,19 @@ import { defineConfig } from 'astro/config';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+if (!process.env.PUBLIC_SITE_URL && !process.env.CF_PAGES_URL) {
+  console.warn('[site] No PUBLIC_SITE_URL or CF_PAGES_URL: canonical/hreflang are omitted and sitemap is empty. Set the real site URL for production builds.');
+}
 
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
+  i18n: {
+    locales: ['zh', 'en', 'ja'],
+    defaultLocale: 'zh',
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     // Bridge the two CJS dependencies used by Astro's content loader on Windows.
     // Node executes the original package; this wrapper only exposes its exports to Vite.

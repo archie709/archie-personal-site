@@ -1,26 +1,23 @@
-/** Personal information. Empty values render a visible pending state. */
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Language } from './i18n';
+
+/** Confirm public contact details here. Empty values render a localized pending state. */
 export const profile = {
-  name: 'Archie',
-  chineseName: '',
-  role: 'Machine Learning · Research · Engineering',
-  introduction: '在推荐、检索与科学计算之间探索。关心系统如何工作，也关心生活如何被感知。',
+  name: 'Archie Xiao',
   email: '',
   github: '',
-  cv: '', // e.g. /files/archie-cv.pdf in public/files/
-  location: '',
-  education: [] as { school: string; degree: string; period: string; detail?: string }[],
-  skills: [] as { category: string; items: string[] }[],
-  interests: ['阅读与写作', '旅行与徒步', '摄影与日常观察'],
 };
-export const site = {
-  title: `${profile.name} — A personal publication`,
-  description: 'Archie 的个人网站。关于技术、思考，以及生活中值得停留的细节。',
-  url: import.meta.env.PUBLIC_SITE_URL || '',
+export const cvPaths: Record<Language, string> = {
+  zh: '/cv/archie-cv-zh.pdf',
+  en: '/cv/archie-cv-en.pdf',
+  ja: '/cv/archie-cv-ja.pdf',
 };
-export const navigation = [
-  { href: '/', label: 'Home', chinese: '首页' },
-  { href: '/work/', label: 'Work', chinese: '项目' },
-  { href: '/notes/', label: 'Notes', chinese: '写作' },
-  { href: '/journal/', label: 'Journal', chinese: '日常' },
-  { href: '/about/', label: 'About', chinese: '关于' },
-];
+export function availableCV(language: Language): string | undefined {
+  const href = cvPaths[language];
+  const file = resolve('public', href.slice(1));
+  return existsSync(file) && statSync(file).isFile() ? href : undefined;
+}
+// Values are injected at build time. Never guess a public domain from a Git remote.
+const configuredURL = import.meta.env.PUBLIC_SITE_URL || import.meta.env.CF_PAGES_URL || '';
+export const site = { url: configuredURL ? new URL(configuredURL).origin : '' };

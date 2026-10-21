@@ -1,14 +1,17 @@
 ---
-import { profile } from '../config';
+import { profile, availableCV } from '../config';
+import { dictionary, type Language } from '../i18n';
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = dictionary[language];
+const cv = availableCV(language);
 ---
 <footer class="site-footer shell" id="contact">
-  <div class="footer-top">
-    <div><p class="eyebrow">KEEP IN TOUCH</p><p class="footer-invitation">Good things begin<br/>with a conversation<span class="accent">.</span></p><p class="muted">关于工作、想法，或只是打个招呼。</p></div>
-    <div class="footer-contacts">
-      {profile.email ? <a class="text-link" href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a> : <span class="pending-link">Email <small>待补充</small></span>}
-      {profile.github ? <a class="text-link" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a> : <span class="pending-link">GitHub <small>待补充</small></span>}
-      <a class="text-link" href={profile.cv || '/about/#cv'}>Curriculum Vitae <span aria-hidden="true">↗</span></a>
-    </div>
+  <h2>{t.contact}</h2>
+  <div class="contact-links">
+    {profile.github ? <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a> : <span>GitHub <small>{t.pending}</small></span>}
+    {profile.email ? <a href={`mailto:${profile.email}`}>{t.email}</a> : <span>{t.email} <small>{t.pending}</small></span>}
+    {cv && <a href={cv} download>{t.cv}</a>}
   </div>
-  <div class="footer-bottom"><span>© {new Date().getUTCFullYear()} {profile.name}</span><span>A little work. A little life.</span><a href="#top">Back to top ↑</a></div>
+  <p class="copyright">© {new Date().getUTCFullYear()} {profile.name}</p>
 </footer>

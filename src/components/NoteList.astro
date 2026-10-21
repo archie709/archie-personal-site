@@ -1,7 +1,0 @@
----
-import type { CollectionEntry } from 'astro:content';
-import { dateLabel } from '../lib/content';
-interface Props { entries: CollectionEntry<'notes'>[] }
-const { entries } = Astro.props;
----
-<div class="note-list">{entries.map((entry, index) => <article class="note-row"><a href={`/notes/${entry.id}/`}><span class="note-index">{String(index + 1).padStart(2, '0')}</span><div class="note-copy"><div class="note-category">{entry.data.category}{entry.data.sample && <span> · 示例文章</span>}</div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div></div><div class="note-end"><time datetime={entry.data.date.toISOString()}>{dateLabel(entry.data.date)}</time><span aria-hidden="true">↗</span></div></a></article>)}</div>

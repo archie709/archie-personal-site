@@ -1,8 +1,0 @@
----
-import Layout from '../../layouts/Layout.astro';
-import PageIntro from '../../components/PageIntro.astro';
-import JournalCard from '../../components/JournalCard.astro';
-import { published } from '../../lib/content';
-const entries = await published('journal');
----
-<Layout title="Journal" description="旅行、徒步、摄影与普通日子。用图像和文字收集生活的片段。"><div class="shell archive"><PageIntro number="03" title="Journal" chinese="在场的片刻" description="山的轮廓，一段不赶时间的路，一束落在桌面上的光。记录生活，也练习观看。"/><div class="archive-topline"><span>PHOTO ESSAYS & FIELD NOTES</span><span>日常，自有回声。</span></div><div class="journal-grid journal-archive">{entries.map((entry,index) => <JournalCard entry={entry} index={index}/>)}</div><aside class="content-notice">这里的图像是随网站提供的本地风景插画，文字为版式示例。它们不代表真实旅程或个人摄影作品，期待由你的照片与记录接续。</aside></div></Layout>

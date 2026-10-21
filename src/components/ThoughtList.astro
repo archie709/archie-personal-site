@@ -1,0 +1,10 @@
+---
+import { dateLabel, type Thought } from '../lib/content';
+import { articlePath, dictionary, type Language } from '../i18n';
+interface Props { language: Language; entries: Thought[] }
+const { language, entries } = Astro.props;
+---
+{entries.length ? <div class="thought-list">{entries.map(entry => <article class="thought-row">
+  <time datetime={entry.data.date!.toISOString()}>{dateLabel(entry.data.date!, language)}</time>
+  <div><h2><a href={articlePath(language, entry.data.id)}>{entry.data.title}</a></h2><p>{entry.data.description}</p></div>
+</article>)}</div> : <p class="empty-state">{dictionary[language].empty}</p>}

@@ -1,7 +1,0 @@
----
-import type { CollectionEntry } from 'astro:content';
-import ProjectVisual from './ProjectVisual.astro';
-interface Props { entry: CollectionEntry<'work'>; index: number }
-const { entry, index } = Astro.props;
----
-<article class="work-card"><a href={`/work/${entry.id}/`} class="work-card-link"><ProjectVisual kind={entry.data.diagram}/><div class="work-card-meta"><span>0{index + 1} / {entry.data.area}</span><span aria-hidden="true">↗</span></div><h3>{entry.data.title}</h3><p class="work-subtitle">{entry.data.subtitle}</p><p class="muted work-description">{entry.data.description}</p><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div></a></article>
