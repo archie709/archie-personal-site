@@ -18,6 +18,6 @@ export function availableCV(language: Language): string | undefined {
   const file = resolve('public', href.slice(1));
   return existsSync(file) && statSync(file).isFile() ? href : undefined;
 }
-// Values are injected at build time. Never guess a public domain from a Git remote.
-const configuredURL = import.meta.env.PUBLIC_SITE_URL || import.meta.env.CF_PAGES_URL || '';
+// The user-confirmed production URL stays stable across Cloudflare preview builds.
+const configuredURL = import.meta.env.PUBLIC_SITE_URL || 'https://archie-personal-site.pages.dev';
 export const site = { url: configuredURL ? new URL(configuredURL).origin : '' };

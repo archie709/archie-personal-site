@@ -79,7 +79,7 @@ try {
   }
   const fallbackBuild = await build({ ...process.env, PUBLIC_SITE_URL: '', CF_PAGES_URL: 'https://fallback.test' });
   assert.equal(fallbackBuild.code, 0, fallbackBuild.output);
-  assert.ok((await html('index.html')).includes('rel="canonical" href="https://fallback.test/"'), 'Cloudflare URL fallback was not applied');
+  assert.ok((await html('index.html')).includes('rel="canonical" href="https://archie-personal-site.pages.dev/"'), 'A Cloudflare preview URL replaced the stable production canonical');
   console.log('PASS: Markdown detail, translated slug, missing/draft translations, language filtering, sorting, draft/future exclusion, canonical/hreflang/sitemap, existing CV and invalid metadata.');
 } finally {
   for (const file of created.reverse()) await unlink(file);

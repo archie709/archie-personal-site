@@ -136,7 +136,7 @@ npm run preview
 
 ## SEO 与正式域名
 
-构建环境优先读取 `PUBLIC_SITE_URL`，其次读取 Cloudflare 的 `CF_PAGES_URL`。建议在现有 Cloudflare Pages 项目中设置 `PUBLIC_SITE_URL` 为实际正式域名（包含 https://），避免预览域名成为 canonical。
+默认正式域名为用户确认的 `https://archie-personal-site.pages.dev`，可以用 `PUBLIC_SITE_URL` 覆盖。Cloudflare 临时部署域名不会替代正式 canonical；将来绑定自定义域名后，在构建环境设置 `PUBLIC_SITE_URL` 并重新构建。
 
 本地可创建被 Git 忽略的 `.env`，填写：
 
@@ -144,7 +144,7 @@ npm run preview
 PUBLIC_SITE_URL=https://你的真实正式域名
 ```
 
-不要复制占位域名直接发布。没有可用的真实站点地址时，构建会提示，页面不输出虚构 canonical/hreflang，sitemap 暂为空。设置后重新构建，首页与列表具备三语言 alternate，文章只关联真实公开翻译。404、草稿、归档和旧链接不进 sitemap；robots.txt 在有站点地址时声明 sitemap。
+不要复制占位域名直接发布。默认构建使用已确认的 Pages 正式域名输出 canonical、hreflang 和 sitemap。首页与列表具备三语言 alternate，文章只关联真实公开翻译。404、草稿、归档和旧链接不进 sitemap；robots.txt 在有站点地址时声明 sitemap。
 
 ## 旧内容与链接
 
@@ -167,7 +167,7 @@ PUBLIC_SITE_URL=https://你的真实正式域名
 - 静态输出，不添加服务器适配器。
 - Node 版本要求及 Windows 内容加载兼容处理保持原样。
 
-本次任务不提交、不推送、不部署。你审阅本地修改并确认真实资料后，可手动执行：
+V2 本地改造完成后，已按用户后续授权推送到现有 main 分支，通过原 Cloudflare Pages 集成部署。以后更新内容时，可以手动执行：
 
 ```sh
 git diff
