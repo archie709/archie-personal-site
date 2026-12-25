@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -14,9 +15,10 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   vite: {
+    oxc: { jsx: { runtime: 'automatic', importSource: 'react' } },
     // Bridge the two CJS dependencies used by Astro's content loader on Windows.
     // Node executes the original package; this wrapper only exposes its exports to Vite.
-    plugins: [{
+    plugins: [tailwindcss(), {
       name: 'windows-content-commonjs',
       enforce: 'pre',
       transform(_code, id) {

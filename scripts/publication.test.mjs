@@ -12,6 +12,12 @@ test('publication requires a real date, non-draft state and no future date', () 
   }
 });
 
+test('publication dates become visible at midnight in Shanghai', () => {
+  const article = entry('zh', 'today', { date: new Date('2026-10-23') });
+  assert.equal(isPublished(article, new Date('2026-10-22T15:59:59Z')), false);
+  assert.equal(isPublished(article, new Date('2026-10-22T16:00:00Z')), true);
+});
+
 test('translations use the actual slug and fall back for missing, draft or future versions', () => {
   const source = entry('zh', 'chinese-slug');
   const english = entry('en', 'different-english-slug');

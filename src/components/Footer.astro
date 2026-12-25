@@ -10,8 +10,13 @@ const cv = availableCV(language);
   <h2>{t.contact}</h2>
   <div class="contact-links">
     {profile.github ? <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a> : <span>GitHub <small>{t.pending}</small></span>}
-    {profile.email ? <a href={`mailto:${profile.email}`}>{t.email}</a> : <span>{t.email} <small>{t.pending}</small></span>}
-    {cv && <a href={cv} download>{t.cv}</a>}
+    {profile.emails.length > 0
+      ? profile.emails.map(email => (
+          <a href={`mailto:${email}`}>{email}</a>
+        ))
+      : <span>{t.email} <small>{t.pending}</small></span>
+    }
+  {cv && <a href={cv} download>{t.cv}</a>}
   </div>
   <p class="copyright">© {new Date().getUTCFullYear()} {profile.name}</p>
 </footer>

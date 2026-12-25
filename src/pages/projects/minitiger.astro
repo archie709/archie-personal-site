@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { miniTigerIntro, miniTigerRepo } from '../../data/projects';
+import { Content, frontmatter } from '../../minitiger/intro.md';
+---
+<Layout language="zh" kind="project" title={frontmatter.title} description={frontmatter.description}
+  links={{ zh: miniTigerIntro, en: '/en/#minitiger', ja: '/ja/#minitiger' }}
+  alternatives={[{ language: 'zh', href: miniTigerIntro }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <h1>{frontmatter.title}</h1>
+      <p>{frontmatter.description}</p>
+      <a class="cv-button" href={miniTigerRepo}>在 GitHub 查看源码 ↗</a>
+    </header>
+    <div class="prose"><Content /></div>
+    <a class="back-link" href="/#minitiger">← 返回项目列表</a>
+  </article>
+</Layout>
+<style>
+  .article-header p { margin-block: 14px 22px; }
+  .cv-button { background: var(--link); color: var(--paper); border-color: var(--link); }
+  .cv-button:hover { background: var(--ink); }
+  .prose :global(img) { width: 100%; cursor: zoom-in; }
+</style>

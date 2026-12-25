@@ -1,0 +1,34 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { markGoIntro } from '../../../data/projects';
+import { Content, frontmatter } from '../../../mark-go/intro.md';
+import { Image } from 'astro:assets';
+import photo from '../../../mark-go/hackathon.jpg';
+---
+<Layout language="zh" kind="project" title={frontmatter.title} description={frontmatter.description}
+  links={{ zh: markGoIntro, en: '/en/#mark-go', ja: '/ja/#mark-go' }}
+  alternatives={[{ language: 'zh', href: markGoIntro }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <h1>{frontmatter.title}</h1>
+      <p class="article-date">2026 年 4 月 · 字节跳动「创变者计划」黑客松 · 团队项目</p>
+      <a class="cv-button" href="/projects/mark-go/">体验交互演示 →</a>
+    </header>
+    <figure>
+      <a href={photo.src} aria-label="查看 Mark-Go 黑客松现场照片原图">
+        <Image src={photo} alt="印着三人团队合影的抖音 AI 创变者计划纪念报，铺在 Mark-Go 漫画海报上"
+          quality={90} loading="eager" />
+      </a>
+      <figcaption class="small">抖音 AI 创变者计划深圳站 · 我们设计的 Mark-Go 海报和印有团队合影的纪念报</figcaption>
+    </figure>
+    <div class="prose"><Content /></div>
+    <a class="back-link" href="/#mark-go">← 返回项目列表</a>
+  </article>
+</Layout>
+<style>
+  .cv-button { margin-top: 22px; }
+  figure { margin-bottom: 32px; }
+  figure a { display: block; cursor: zoom-in; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 8px; text-align: center; }
+</style>

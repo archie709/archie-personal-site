@@ -1,0 +1,24 @@
+@import "tailwindcss" source(none);
+@source "./App.jsx";
+@source "../pages/projects/mark-go.astro";
+
+button { cursor: pointer; }
+.swipe-hint {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: .22em;
+  line-height: 1.4;
+}
+.feed-screen { touch-action: pinch-zoom; }
+.feed-screen[data-detail="true"] { touch-action: auto; }
+.phone-frame { scroll-margin: 12px; }
+
+/* Keep the original 448 × 892 phone canvas and its fixed overlays in sync. */
+@media (min-width: 1024px) {
+  .demo-stage { zoom: clamp(.7, calc((100dvh - 60px) / 956px), 1); }
+}
+@media (max-width: 1023px) {
+  .phone-guide { gap: 12px; }
+  .swipe-hint { font-size: 16px; }
+  .phone-frame { zoom: min(1, calc((100vw - 68px) / 448px), calc((100svh - 70px) / 892px)); }
+}

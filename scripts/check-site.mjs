@@ -72,7 +72,7 @@ for (const route of languageRoutes) {
     assert.ok(!home.includes(`href="/${cvFile}"`), 'Missing CV has a clickable link');
   }
 }
-for (const draft of ['why-a-personal-website', 'organizing-a-campus-singing-contest']) {
+for (const draft of ['organizing-a-campus-singing-contest']) {
   assert.equal(await stat(path.join(root, 'thoughts', draft)).catch(() => null), null);
   assert.ok(!sitemap.includes(draft));
   for (const file of files) assert.ok(!(await readFile(file, 'utf8')).includes(draft), `Draft leaked into ${file}`);

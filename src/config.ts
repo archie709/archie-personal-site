@@ -4,9 +4,12 @@ import type { Language } from './i18n';
 
 /** Confirm public contact details here. Empty values render a localized pending state. */
 export const profile = {
-  name: 'Archie Xiao',
-  email: '',
-  github: '',
+  name: 'Archie',
+  emails: [
+    'archie709@163.com',
+    'xiao-zy25@mails.tsinghua.edu.cn',
+  ],
+  github: 'https://github.com/archie709',
 };
 export const cvPaths: Record<Language, string> = {
   zh: '/cv/archie-cv-zh.pdf',

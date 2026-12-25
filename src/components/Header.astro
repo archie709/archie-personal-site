@@ -1,7 +1,7 @@
 ---
 import { profile } from '../config';
 import { dictionary, languages, languageNames, homePath, thoughtsPath, type Language } from '../i18n';
-interface Props { language: Language; links: Record<Language, string>; kind: 'home' | 'thoughts' | 'article' }
+interface Props { language: Language; links: Record<Language, string>; kind: 'home' | 'thoughts' | 'article' | 'project' }
 const { language, links, kind } = Astro.props;
 const t = dictionary[language];
 ---

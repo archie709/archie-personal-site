@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Content, frontmatter } from '../../life/maclehose/index.md';
+import { dateLabel } from '../../lib/content';
+
+const { title, description, route } = frontmatter;
+const date = new Date(frontmatter.date);
+const path = '/life/maclehose/';
+---
+<Layout language="zh" kind="article" title={title} description={description} date={date}
+  links={{ zh: path, en: '/en/#interests', ja: '/ja/#interests' }}
+  alternatives={[{ language: 'zh', href: path }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <p class="small"><time datetime={frontmatter.date}>{dateLabel(date, 'zh')}</time>　·　香港，麦理浩径</p>
+      <h1>{title}</h1>
+      <p class="route">{route}</p>
+    </header>
+    <div class="prose hike"><Content /></div>
+    <a class="back-link" href="/#interests">← 返回生活与兴趣</a>
+  </article>
+  <dialog aria-label="徒步相册">
+    <div class="photo-stage"></div>
+    <button class="close" type="button" aria-label="关闭大图" autofocus>×</button>
+    <div class="controls">
+      <button type="button" aria-label="上一张">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="下一张">→</button>
+    </div>
+  </dialog>
+</Layout>
+<style>
+  h1 { margin-block: 12px 20px; }
+  .route { color: var(--link); font-size: 15px; text-wrap: balance; }
+  .hike :global(p:has(img)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.5vw, 12px); }
+  .hike :global(p:has(img) > :only-child) { grid-column: 1 / -1; justify-self: center; }
+  .hike :global(img) { width: 100%; height: auto; }
+  .hike :global(button) { padding: 0; border: 0; background: transparent; width: 100%; cursor: zoom-in; }
+  .hike :global(button.portrait:only-child) { max-width: 450px; }
+  .hike :global(button:not(:only-child) img) { height: 100%; object-fit: cover; }
+  .hike :global(button.portrait:where(:not(:only-child))) { aspect-ratio: 3/4; overflow: hidden; }
+  .hike :global(.signoff) { text-align: right; font-size: 15px; color: var(--muted); }
+  @media(max-width: 540px) {
+    .hike :global(button:where(:not(.portrait))) { grid-column: 1 / -1; }
+  }
+  .hike :global(p.mosaic) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr);
+    gap: clamp(5px, 1vw, 10px);
+  }
+  .hike :global(p.mosaic > button) {
+    grid-column: span 4;
+    aspect-ratio: auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .hike :global(p.mosaic > button:first-child) {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 3;
+    aspect-ratio: 3 / 4;
+  }
+  .hike :global(.mosaic.coast > button:first-child) { grid-column-start: 5; }
+  .hike :global(p.mosaic > button:nth-child(n+5)) {
+    grid-column: span 3;
+    aspect-ratio: 3 / 4;
+  }
+  .hike :global(.mosaic img) { position: absolute; inset: 0; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog { border: 0; padding: 0; background: transparent; color: white; max-width: none; max-height: none; }
+  dialog::backdrop { background: #10100ff5; }
+  .photo-stage { display: grid; place-items: center; width: 100vw; height: calc(100dvh - 64px); touch-action: pan-y pinch-zoom; }
+  .photo-stage :global(img) { max-height: calc(100dvh - 64px); max-width: 100%; width: auto; height: auto; }
+  .controls { height: 64px; display: flex; align-items: center; justify-content: center; gap: 24px; font: 14px var(--sans); }
+  .controls span { min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; }
+  dialog button { color: white; background: #222b; border: 0; width: 44px; height: 44px; font-size: 24px; line-height: 1; cursor: pointer; border-radius: 50%; }
+  .close { position: absolute; top: 12px; right: 12px; }
+</style>
+<script>
+  const viewer = document.querySelector('dialog')!;
+  const stage = viewer.querySelector<HTMLElement>('.photo-stage')!;
+  const photos = Array.from(document.querySelectorAll<HTMLImageElement>('.hike img'));
+  let current = 0;
+  function show(index: number) {
+    current = (index + photos.length) % photos.length;
+    const image = photos[current].cloneNode() as HTMLImageElement;
+    image.loading = 'eager';
+    stage.replaceChildren(image);
+    viewer.querySelector('.controls span')!.textContent = (current + 1) + ' / ' + photos.length;
+  }
+  viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+  viewer.querySelector('.controls button:first-child')!.addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.controls button:last-child')!.addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  let start: Touch | undefined;
+  stage.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; });
+  stage.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+    start = undefined;
+  });
+  for (const group of document.querySelectorAll('.hike p:has(img)')) {
+    const src = group.querySelector('img')!.src;
+    if (src.includes('bay8.')) group.classList.add('mosaic');
+    if (src.includes('coast3.')) group.classList.add('mosaic', 'coast');
+  }
+  photos.forEach((photo, index) => {
+    const button = document.createElement('button');
+    if (Number(photo.getAttribute('height')) > Number(photo.getAttribute('width'))) button.className = 'portrait';
+    button.setAttribute('aria-label', '放大查看' + photo.alt);
+    photo.replaceWith(button);
+    button.append(photo);
+    button.addEventListener('click', () => {
+      show(index);
+      viewer.showModal();
+    });
+  });
+</script>

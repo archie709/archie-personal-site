@@ -43,7 +43,7 @@ button { border-radius: 0; }
 .introduction { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 56px; align-items: start; padding-bottom: 74px; }
 .introduction h1 { font-size: clamp(34px, 4.5vw, 46px); letter-spacing: -.025em; line-height: 1.3; }
 .role { margin-top: 17px; font-size: 14px; color: var(--muted); }
-.personal-intro { margin-top: 25px; line-height: 2; max-width: 650px; }
+.personal-intro { margin-top: 25px; line-height: 2; max-width: 650px; white-space: pre-line; }
 .research-focus { margin-top: 26px; }
 .research-focus h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
 .research-focus p { font-size: 14px; }
@@ -55,6 +55,14 @@ button { border-radius: 0; }
 .home-section { border-top: 1px solid var(--line); padding-block: 38px 54px; }
 .section-title { font-size: 24px; line-height: 1.5; letter-spacing: .035em; }
 .education-list { display: grid; gap: 30px; margin-top: 25px; }
+.education-item { display: grid; grid-template-columns: minmax(0, 1fr) 64px; align-items: center; gap: 24px; }
+.education-copy { min-width: 0; }
+.education-logo { position: relative; width: 64px; height: 64px; overflow: hidden; justify-self: end; }
+.education-logo img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+/* The official SIGS image includes a wordmark; show only its left-hand university seal. */
+.education-logo--tsinghua img { width: auto; max-width: none; }
+/* Match the visible seal diameter by compensating for the source image's white margins. */
+.education-logo--tianjin img { position: absolute; width: 126.1%; height: auto; max-width: none; left: -13.22%; top: -11.53%; }
 .education-item h3 { font-size: 17px; font-weight: 500; margin-bottom: 3px; }
 .education-item p { font-size: 14px; }
 .education-item p.small { font-size: 13px; margin-top: 3px; }
@@ -128,6 +136,8 @@ button { border-radius: 0; }
   .personal-intro { font-size: 15px; }
   .home-section { padding-block: 29px 40px; }
   .section-title { font-size: 22px; }
+  .education-item { grid-template-columns: minmax(0, 1fr) 48px; gap: 16px; }
+  .education-logo { width: 48px; height: 48px; }
   .project dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 13px; }
   .project dt { color: var(--ink); }
   .section-heading { flex-wrap: wrap; gap: 10px; }

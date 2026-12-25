@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config';
+import { markGoIntro, miniTigerIntro } from '../data/projects';
 import { languages, homePath, thoughtsPath, articlePath, htmlLanguages } from '../i18n';
 import { publishedThoughts, articleLanguages } from '../lib/content';
 
@@ -15,6 +16,10 @@ export const GET: APIRoute = async () => {
       const alternatives = languages.map(language => ({ language, href: route(language) }));
       for (const item of alternatives) row(item.href, alternatives);
     }
+    row('/projects/mark-go/', [{ language: 'zh', href: '/projects/mark-go/' }]);
+    row(markGoIntro, [{ language: 'zh', href: markGoIntro }]);
+    row(miniTigerIntro, [{ language: 'zh', href: miniTigerIntro }]);
+    row('/life/maclehose/', [{ language: 'zh', href: '/life/maclehose/' }]);
     for (const entry of await publishedThoughts()) {
       const { alternatives } = await articleLanguages(entry);
       row(articlePath(entry.data.language, entry.data.id), alternatives, entry.data.updated || entry.data.date);

@@ -1,0 +1,30 @@
+---
+import '../../mark-go/demo.css';
+import { site } from '../../config';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="体验 Mark-Go 黑客松原型，设置时间、位置和最近行为，滑动信息流，查看收藏推荐和行动包。" />
+    {site.url && <link rel="canonical" href={new URL(Astro.url.pathname, site.url)} />}
+    <title>Mark-Go · 情境感知推荐卡 · Archie</title>
+  </head>
+  <body class="bg-[#111] text-white">
+    <header class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-3 text-sm text-white/80">
+      <a href="/projects/mark-go/about/">← 项目介绍</a>
+      <h1 class="font-bold text-white">Mark-Go</h1>
+      <a href="https://github.com/AmeliaaChan/Mark-Go/">GitHub ↗</a>
+    </header>
+    <main id="prototype"><noscript>请开启 JavaScript 体验交互原型。</noscript></main>
+    <script>
+      import { createElement } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import Prototype from '../../mark-go/App.jsx';
+      createRoot(document.getElementById('prototype')!).render(createElement(Prototype));
+    </script>
+  </body>
+</html>
