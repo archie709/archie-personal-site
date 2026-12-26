@@ -38,19 +38,29 @@ const read = file => readFile(path.join(root, file), 'utf8');
 const sitemap = await read('sitemap.xml');
 const redirects = await read('_redirects');
 const languageRoutes = [
-  { prefix: '', lang: 'zh-CN', home: '首页', thoughts: '思考', unavailable: '中文简历暂不可用', cv: 'zh' },
-  { prefix: 'en/', lang: 'en', home: 'Home', thoughts: 'Thoughts', unavailable: 'English CV not yet available', cv: 'en' },
-  { prefix: 'ja/', lang: 'ja', home: 'ホーム', thoughts: '思索', unavailable: '日本語の履歴書は準備中です', cv: 'ja' },
+  { prefix: '', lang: 'zh-CN', home: '首页' },
+  { prefix: 'en/', lang: 'en', home: 'Home' },
+  { prefix: 'ja/', lang: 'ja', home: 'ホーム' },
 ];
 for (const route of languageRoutes) {
   for (const page of ['index.html', 'thoughts/index.html']) {
     const html = await read(route.prefix + page);
     assert.ok(html.includes(`<html lang="${route.lang}">`), `Incorrect lang: ${route.prefix}${page}`);
-    assert.ok(html.includes(`href="/${route.prefix}">${route.home}`) || html.includes(`href="/${route.prefix}" aria-current="page">${route.home}`));
-    assert.match(html, /<details class="language-menu">/, 'Native language menu required');
     assert.doesNotMatch(html, /href="\/(work|notes|journal|about)\//, 'Old navigation remains');
-    for (const target of languageRoutes) {
-      assert.ok(html.includes(`href="/${target.prefix}${page === 'index.html' ? '' : 'thoughts/'}"`), 'Wrong language destination');
+    if (page === 'index.html') {
+      assert.match(html, /<h1 class="wordmark">Archie<\/h1>/);
+      assert.doesNotMatch(html, /class="(header-controls|language-menu|identity|personal-intro|research-focus|cv-section)"|href="\/cv\//);
+      const wall = html.match(/<ul class="wall"[^>]*>([\s\S]*?)<\/ul>/);
+      assert.equal(wall?.[1].match(/<img\b/g)?.length, 6);
+      for (const href of ['/projects/mark-go/about/', '/projects/minitiger/', '/life/maclehose/']) {
+        assert.ok(wall[1].includes(`href="${href}"`));
+      }
+    } else {
+      assert.ok(html.includes(`href="/${route.prefix}">${route.home}`));
+      assert.match(html, /<details class="language-menu">/);
+      for (const target of languageRoutes) {
+        assert.ok(html.includes(`href="/${target.prefix}thoughts/"`), 'Wrong language destination');
+      }
     }
     const canonical = html.match(/rel="canonical" href="([^"]+)"/);
     if (canonical) {
@@ -61,15 +71,6 @@ for (const route of languageRoutes) {
       assert.doesNotMatch(html, /hreflang=/);
       assert.doesNotMatch(sitemap, /<url>/);
     }
-  }
-  const home = await read(route.prefix + 'index.html');
-  const cvFile = `cv/archie-cv-${route.cv}.pdf`;
-  if (await stat(path.join(root, cvFile)).catch(() => false)) {
-    assert.ok(home.includes(`href="/${cvFile}" download`), `Existing CV is not downloadable: ${route.cv}`);
-  } else {
-    assert.ok(home.includes(route.unavailable));
-    assert.match(home, /<button[^>]*disabled/);
-    assert.ok(!home.includes(`href="/${cvFile}"`), 'Missing CV has a clickable link');
   }
 }
 for (const draft of ['organizing-a-campus-singing-contest']) {
@@ -89,4 +90,4 @@ for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert.doesNotMatch(url.pathname, /^\/(work|notes|journal|about)(\/|$)/);
 }
 assert.match(await read('404.html'), /name="robots" content="noindex, follow"/);
-console.log('Verified localization, language routes, draft isolation, CV availability, redirects and sitemap.');
+console.log('Verified localization, language routes, draft isolation, photo wall, redirects and sitemap.');

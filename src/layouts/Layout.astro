@@ -51,7 +51,7 @@ const defaultPage = alternatives.find(item => item.language === 'zh');
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
-    <Header language={language} links={links} kind={kind} />
+    <Header language={language} links={links} kind={kind} minimal={kind === 'home' && !noindex} />
     <main id="main"><slot /></main>
     <Footer language={language} />
   </body>

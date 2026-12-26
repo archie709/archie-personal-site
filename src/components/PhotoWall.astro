@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { dictionary, type Language } from '../i18n';
+import { featured } from '../data/featured';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = dictionary[language];
+---
+<ul class="wall" aria-label={t.featured}>
+  {featured.map(({ photo, label, href }) => {
+    const Frame = href ? 'a' : 'div';
+    return <li>
+      <Frame class="print" href={href}>
+        <Image src={photo} width={520} quality={85} loading="eager" alt="" />
+        <span>{label[language]}{!href && <small>{t.upcoming}</small>}</span>
+      </Frame>
+    </li>;
+  })}
+</ul>
+<style>
+  .wall {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, clamp(540px, 83svh, 820px));
+    aspect-ratio: 1.14;
+    margin: clamp(30px, 5svh, 64px) auto clamp(54px, 9svh, 106px);
+    padding: 0;
+    list-style: none;
+    container-type: inline-size;
+  }
+  li { position: absolute; width: 32%; }
+  li:nth-child(1) { left: 2%; top: 10%; --tilt: -8deg; }
+  li:nth-child(2) { left: 33%; top: 2%; width: 35%; --tilt: 4deg; z-index: 2; }
+  li:nth-child(3) { right: 1%; top: 9%; --tilt: 9deg; }
+  li:nth-child(4) { left: 1%; top: 54%; --tilt: 5deg; }
+  li:nth-child(5) { left: 34%; top: 58%; --tilt: -6deg; }
+  li:nth-child(6) { right: 2%; top: 51%; --tilt: 4deg; }
+  .print {
+    display: block;
+    padding: 1.4cqw 1.4cqw 0;
+    background: #fffdf7;
+    text-decoration: none;
+    transform: rotate(var(--tilt));
+    box-shadow: 0 1px 2px #48331820, 1px 5px 14px #48331820;
+    transition: transform .32s ease, box-shadow .3s, opacity .3s;
+  }
+  img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+  li:nth-child(2) img { aspect-ratio: .88; }
+  span { display: flex; align-items: center; justify-content: center; gap: 1cqw;
+    min-height: 7cqw; font: 500 clamp(10px, 3cqw, 18px)/1.25 var(--serif); text-align: center; }
+  small { font: 400 clamp(9px, 2.3cqw, 13px)/1.2 var(--sans); color: var(--muted); }
+  li:focus-within { z-index: 5; }
+  .print:focus-visible { transform: scale(1.2); }
+  @media (hover: hover) and (pointer: fine) {
+    li:hover { z-index: 5; }
+    li:nth-child(-n+3) { --lift: 12%; }
+    li:nth-child(n+4) { --lift: -12%; }
+    li:nth-child(3n+1) { --shift: 21%; }
+    li:nth-child(3n) { --shift: -21%; }
+    li:hover .print, li .print:focus-visible {
+      transform: translate(var(--shift, 0%), var(--lift)) scale(1.65);
+      box-shadow: 0 10px 26px #34231036;
+    }
+    .wall:has(li:hover) li:not(:hover) .print { opacity: .55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .print { transition: none; }
+  }
+</style>

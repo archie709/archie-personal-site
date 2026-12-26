@@ -4,14 +4,13 @@ import { Image } from 'astro:assets';
 import trailRoute from '../life/maclehose/route.jpg';
 import { frontmatter as hike } from '../life/maclehose/index.md';
 import ThoughtList from './ThoughtList.astro';
-import { profile, availableCV } from '../config';
+import PhotoWall from './PhotoWall.astro';
 import { dictionary, thoughtsPath, type Language } from '../i18n';
 import { projects } from '../data/projects';
 import { publishedThoughts } from '../lib/content';
 interface Props { language: Language }
 const { language } = Astro.props;
 const t = dictionary[language];
-const cv = availableCV(language);
 const recent = (await publishedThoughts(language)).slice(0, 3);
 const schoolLogos = {
   tsinghua: { src: '/images/education/tsinghua.png', width: 654, height: 116 },
@@ -20,18 +19,7 @@ const schoolLogos = {
 ---
 <Layout language={language}>
   <div class="shell home-page">
-    <section class="introduction" aria-labelledby="name">
-      <div class="introduction-copy">
-        <h1 id="name">{t.name}</h1>
-        <p class="role">{t.role}</p>
-        <p class="personal-intro">{t.introduction}</p>
-        <div class="research-focus"><h2>{t.research}</h2><p>{t.focus}</p></div>
-        <div class="cv-section" id="cv">
-          {cv ? <a class="cv-button" href={cv} download>{t.cv}<span aria-hidden="true"> ↓</span></a> : <><button class="cv-button" type="button" disabled aria-describedby="cv-hint">{t.cvUnavailable}</button><p id="cv-hint" class="small muted">{t.cvHint}</p></>}
-        </div>
-      </div>
-      <div class="portrait-placeholder"><span>{t.portrait}</span></div>
-    </section>
+    <PhotoWall language={language} />
     <section class="home-section" aria-labelledby="education">
       <h2 class="section-title" id="education">{t.education}</h2>
       <div class="education-list">{t.educationEntries.map(item => {

@@ -69,7 +69,7 @@ try {
     assert.ok(!page.includes('test-future'));
   }
   assert.ok(!(await html('en/thoughts/index.html')).includes('test-published-zh'));
-  assert.ok((await html('en/index.html')).includes('href="/cv/archie-cv-en.pdf" download'));
+  assert.doesNotMatch(await html('en/index.html'), /href="\/cv\//);
   await expectFailure('src/content/thoughts/zh/test-fixture-invalid.md', fixture('zh', 'test-missing-date', 'integration-invalid', 'draft: false'), /Published articles require a real publication date/);
   await expectFailure('src/content/thoughts/zh/test-fixture-invalid.md', fixture('en', 'test-wrong-language', 'integration-invalid'), /Article language must match its directory/);
   await expectFailure('src/content/thoughts/zh/test-fixture-invalid.md', fixture('zh', 'test-duplicate-key', 'integration-shared'), /Duplicate article id or translationKey/);
@@ -80,7 +80,7 @@ try {
   const fallbackBuild = await build({ ...process.env, PUBLIC_SITE_URL: '', CF_PAGES_URL: 'https://fallback.test' });
   assert.equal(fallbackBuild.code, 0, fallbackBuild.output);
   assert.ok((await html('index.html')).includes('rel="canonical" href="https://archie-personal-site.pages.dev/"'), 'A Cloudflare preview URL replaced the stable production canonical');
-  console.log('PASS: Markdown detail, translated slug, missing/draft translations, language filtering, sorting, draft/future exclusion, canonical/hreflang/sitemap, existing CV and invalid metadata.');
+  console.log('PASS: Markdown detail, translated slug, missing/draft translations, language filtering, sorting, draft/future exclusion, canonical/hreflang/sitemap, hidden CV and invalid metadata.');
 } finally {
   for (const file of created.reverse()) await unlink(file);
   const result = await build(process.env);
