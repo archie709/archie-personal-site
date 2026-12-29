@@ -6,7 +6,7 @@ import trail from '../life/maclehose/water2.jpg'; // 自贩2
 import tiger from '../featured/tiger.png';
 import music from '../featured/music.png';
 import research from '../featured/research.png';
-import trip from '../featured/trip.png';
+import yunxiu from '../featured/yunxiu.webp';
 
 // 每行从左到右排列。换图时改上方导入路径，发布后给对应照片添加 href。
 type FeaturedPost = {
@@ -20,5 +20,5 @@ export const featured: FeaturedPost[] = [
   { photo: tiger, label: { zh: 'MiniTiger', en: 'MiniTiger', ja: 'MiniTiger' }, href: miniTigerIntro },
   { photo: music, label: { zh: '办一场歌赛', en: 'Song contest', ja: '歌の大会' } },
   { photo: research, label: { zh: '科研项目', en: 'Research', ja: '研究' } },
-  { photo: trip, label: { zh: '下一段旅程', en: 'Next trip', ja: '次の旅' } },
+  { photo: yunxiu, label: { zh: '云岫录', en: 'Yunxiu', ja: '雲岫録' }, href: '/projects/yunxiu/about/' },
 ];
