@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
       const alternatives = languages.map(language => ({ language, href: route(language) }));
       for (const item of alternatives) row(item.href, alternatives);
     }
+    row('/projects/yunxiu/', [{ language: 'zh', href: '/projects/yunxiu/' }]);
     row('/projects/mark-go/', [{ language: 'zh', href: '/projects/mark-go/' }]);
     row(markGoIntro, [{ language: 'zh', href: markGoIntro }]);
     row(miniTigerIntro, [{ language: 'zh', href: miniTigerIntro }]);

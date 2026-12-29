@@ -8,6 +8,11 @@ export const miniTigerRepo = 'https://github.com/archie709/tiger';
 export const projects: Record<Language, Project[]> = {
   zh: [
     {
+      id: 'yunxiu', title: '云岫录 · 连续分镜工作台', detailPath: '/projects/yunxiu/',
+      description: '同一个人从演武场走到冰池，怎样让观众始终认出她？跟着《一朵红莲》的 20 个镜头，体验拆镜、检索参考图和逐张质检。',
+      links: [{ label: '体验分镜创作 →', href: '/projects/yunxiu/' }],
+    },
+    {
       id: 'mark-go', title: 'Mark-Go：情境感知推荐卡',
       detailPath: markGoIntro,
       description: '下班路过一家店，才想起曾经收藏过它的探店视频。Mark-Go 尝试在这样的时刻，把相关收藏送回短视频信息流。',
@@ -24,6 +29,11 @@ export const projects: Record<Language, Project[]> = {
   ],
   en: [
     {
+      id: 'yunxiu', title: 'Yunxiu · Storyboard studio', detailPath: '/projects/yunxiu/',
+      description: 'Follow one story across 20 frames. Explore camera choices, character references and image review in this interactive replay.',
+      links: [{ label: 'Try the demo in Chinese →', href: '/projects/yunxiu/' }],
+    },
+    {
       id: 'mark-go', title: 'Mark-Go: resurfacing saved videos',
       detailPath: markGoIntro,
       description: 'What if a café video you saved appeared in your feed just as you walked past the café?',
@@ -39,6 +49,11 @@ export const projects: Record<Language, Project[]> = {
     { id: 'computational-biology', title: 'Computational modeling of CHO cells', description: 'Computational biology work involving CHO cells and metabolic models.', methods: 'Model sources, constraints, research questions and my role are still to be documented.', evidence: 'Research results and supporting analyses are not yet available for publication.', links: [] },
   ],
   ja: [
+    {
+      id: 'yunxiu', title: '雲岫録 · 絵コンテ制作ツール', detailPath: '/projects/yunxiu/',
+      description: '一つの物語を20カットに分け、登場人物の資料選びから画像の確認までを体験できます。',
+      links: [{ label: '中国語のデモを試す →', href: '/projects/yunxiu/' }],
+    },
     {
       id: 'mark-go', title: 'Mark-Go：保存した動画を必要なときに再提案',
       detailPath: markGoIntro,
