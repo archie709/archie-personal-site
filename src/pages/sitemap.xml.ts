@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
       for (const item of alternatives) row(item.href, alternatives);
     }
     row('/projects/yunxiu/', [{ language: 'zh', href: '/projects/yunxiu/' }]);
+    row('/projects/yunxiu/about/', [{ language: 'zh', href: '/projects/yunxiu/about/' }]);
     row('/projects/mark-go/', [{ language: 'zh', href: '/projects/mark-go/' }]);
     row(markGoIntro, [{ language: 'zh', href: markGoIntro }]);
     row(miniTigerIntro, [{ language: 'zh', href: miniTigerIntro }]);

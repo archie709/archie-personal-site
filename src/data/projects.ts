@@ -8,9 +8,9 @@ export const miniTigerRepo = 'https://github.com/archie709/tiger';
 export const projects: Record<Language, Project[]> = {
   zh: [
     {
-      id: 'yunxiu', title: '云岫录 · 连续分镜工作台', detailPath: '/projects/yunxiu/',
-      description: '同一个人从演武场走到冰池，怎样让观众始终认出她？跟着《一朵红莲》的 20 个镜头，体验拆镜、检索参考图和逐张质检。',
-      links: [{ label: '体验分镜创作 →', href: '/projects/yunxiu/' }],
+      id: 'yunxiu', title: '云岫录 · 连续分镜工作台', detailPath: '/projects/yunxiu/about/',
+      description: '我爱看 AI 短剧，也想试着自己做一集。直到把第一批 20 张图排在一起，我才发现，认得出主角，和看得懂故事，是两件事。',
+      links: [{ label: '体验分镜创作 →', href: '/projects/yunxiu/' }, { label: '观看演示录屏 →', href: '/projects/yunxiu/about/#recording' }],
     },
     {
       id: 'mark-go', title: 'Mark-Go：情境感知推荐卡',
@@ -29,9 +29,9 @@ export const projects: Record<Language, Project[]> = {
   ],
   en: [
     {
-      id: 'yunxiu', title: 'Yunxiu · Storyboard studio', detailPath: '/projects/yunxiu/',
+      id: 'yunxiu', title: 'Yunxiu · Storyboard studio', detailPath: '/projects/yunxiu/about/',
       description: 'Follow one story across 20 frames. Explore camera choices, character references and image review in this interactive replay.',
-      links: [{ label: 'Try the demo in Chinese →', href: '/projects/yunxiu/' }],
+      links: [{ label: 'Try the demo in Chinese →', href: '/projects/yunxiu/' }, { label: 'Watch the demo recording →', href: '/projects/yunxiu/about/#recording' }],
     },
     {
       id: 'mark-go', title: 'Mark-Go: resurfacing saved videos',
@@ -50,9 +50,9 @@ export const projects: Record<Language, Project[]> = {
   ],
   ja: [
     {
-      id: 'yunxiu', title: '雲岫録 · 絵コンテ制作ツール', detailPath: '/projects/yunxiu/',
+      id: 'yunxiu', title: '雲岫録 · 絵コンテ制作ツール', detailPath: '/projects/yunxiu/about/',
       description: '一つの物語を20カットに分け、登場人物の資料選びから画像の確認までを体験できます。',
-      links: [{ label: '中国語のデモを試す →', href: '/projects/yunxiu/' }],
+      links: [{ label: '中国語のデモを試す →', href: '/projects/yunxiu/' }, { label: '操作動画を見る →', href: '/projects/yunxiu/about/#recording' }],
     },
     {
       id: 'mark-go', title: 'Mark-Go：保存した動画を必要なときに再提案',

@@ -1,0 +1,63 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+const path = '/projects/yunxiu/about/';
+const title = '云岫录 · 连续分镜工作台';
+const description = '从爱看 AI 短剧到自己做分镜，我用一朵红莲、两个角色和二十个镜头，试着讲清楚一个故事。';
+---
+<Layout language="zh" kind="project" title={title} description={description}
+  links={{ zh: path, en: '/en/#yunxiu', ja: '/ja/#yunxiu' }}
+  alternatives={[{ language: 'zh', href: path }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <h1>{title}</h1>
+      <p class="article-date">个人项目 · AI 短剧与分镜创作</p>
+      <nav aria-label="体验云岫录"><a class="cv-button" href="/projects/yunxiu/">体验分镜创作 →</a><a class="text-link" href="#recording">观看演示录屏 ↓</a></nav>
+    </header>
+    <div class="prose">
+      <p>我很爱看 AI 短剧。看得多了，偶尔也会在奇怪的地方出戏。上一秒还在替主角捏把汗，下一秒镜头一切，我得先花几秒钟确认，眼前这个人还是刚才那个人吗？</p>
+      <p>轮到自己动手，我选了喜欢的仙侠题材，给剑修小师妹和法修大师兄各做了一套人物设定。我想先试试，能不能把一段故事写进去，一次拿到 20 张能连着看的分镜。</p>
+      <h2>第一版，连我自己都看不懂</h2>
+      <p>我写的第一个故事里，山上的铜镜把月光照进冰池，山下的溪水结了冰。小师妹拔剑时偶然挡住一道月光，看见白莲上滴下一颗水珠，这才想到了救人的办法。</p>
+      <p>等我把图排成一排，开头追花、送红绳，足足画了六张。到了最要紧的地方，大师兄摸了一下冰，小师妹举起剑，下一张，两个人已经在桃花谷笑了。那颗让她想明白一切的水珠，连分镜脚本里都没写进去。</p>
+      <p>我回去改了拆镜的顺序。先让模型读完整个故事，找出每一段结束时观众必须知道的事，给结尾留出位置，再往里面填动作和景别。我也把剧本写简单了些。第二个故事《一朵红莲》里，大师兄替小师妹挡下寒气，右手结了霜。她要去冰池采一朵红莲，把他救回来。</p>
+      <figure>
+        <img src="/projects/yunxiu/pics/098.webp" alt="小师妹俯身把从冰池带回来的金心红莲放在大师兄掌心" />
+        <figcaption>《一朵红莲》第 15 镜。花总算送到了。</figcaption>
+      </figure>
+      <h2>一只手，重画了好几遍</h2>
+      <p>为了让两个人换个地方、转过身来还认得出，我把正脸、侧脸、背影、表情和手部都分开存进资产库。镜头里有谁，露到哪里，站在什么地方，就按这些条件找参考图。反复出现的道具也提前画好，药图上、冰池里和大师兄掌心里的红莲，都有同一张图可以参照。</p>
+      <p>可到了第 16 镜，手还是怎么画都不对。有一版画面里，小师妹的手占了半个屏幕，她本人又小小地站在远处。我翻出真正发给生图模型的提示词，才发现明明要拍手部特写，系统却给两人各选了一张半身图。</p>
+      <p>我修了选图规则，又回头看了看上一镜。小师妹已经把花放下了，为什么还要让她的手留在画面里？于是第 16 镜只留下大师兄的手，拍清花瓣下的霜化成了水。下一镜再切回她的脸。</p>
+      <figure>
+        <div class="pair">
+          <img src="/projects/yunxiu/pics/111.webp" alt="第16镜，红莲下的霜在手掌上化成水滴" loading="lazy" />
+          <img src="/projects/yunxiu/pics/112.webp" alt="第17镜，小师妹低头看着仍在沉睡的大师兄" loading="lazy" />
+        </div>
+        <figcaption>第 16、17 镜。先让观众看到药起了作用，再看她的反应。</figcaption>
+      </figure>
+      <h2>省下来的时间，我想用在哪儿</h2>
+      <p>我用 Python、FastAPI 和 SQLite 记下了每张图实际用过的提示词、参考图、费用和评分，又用 React 做了一个能逐镜翻看、对照旧版本的工作台。后来我拿另外三段剧本做了 15 组配对实验。两边用相同的拆镜和随机种子，一边只给文字，另一边加上检索到的角色规范与参考图，每镜最多重抽两次。</p>
+      <p>64 张候选图跑完，加入资产后，角色一致性均分从 2.00 提到了 4.47（满分 5 分），每镜平均生成次数从 3.00 降到 1.27。可我最在意的是另一行数字，两组的指令遵循度都是 3.80。角色越来越像了，剑该横在哪里、手该怎么握，还是会画错。</p>
+      <p>这些分数来自 Qwen4-Max 的自动评审。纯文字组没有拿到角色外观设定，这次比较能说明整套资产方案在这 15 镜里的效果。至于观众能不能看懂，单张图打再高的分也回答不了。</p>
+      <p>现在我会先把分镜里的文字都藏起来，自己从头看到尾。要是看到某一张，还得在心里替角色补一句解释，我就停下来想想，这里是不是少拍了什么。折腾了这么久，我最想省下的是反复抽同一张图的时间，好多留一点给这种停顿。</p>
+    </div>
+    <section id="recording" aria-labelledby="video-heading">
+      <h2 id="video-heading">工作台演示录屏</h2>
+      <p>用《一朵红莲》的已有分镜补录了一遍网页操作。可以看到拆镜、参考图、版本切换和质检，在线生成时的等待已省去。</p>
+      <video controls playsinline preload="none" poster="/projects/yunxiu/poster.webp" aria-label="云岫录工作台无声操作演示" src="/projects/yunxiu/demo.mp4"></video>
+      <a class="cv-button" href="/projects/yunxiu/">体验分镜创作 →</a>
+    </section>
+    <a class="back-link" href="/#yunxiu">← 返回项目列表</a>
+  </article>
+</Layout>
+<style>
+  nav { display:flex; gap:1.4rem; align-items:center; margin-top:1.3rem; flex-wrap:wrap }
+  figure { margin:2rem 0 }
+  figure img, video { display:block; width:100%; height:auto; min-width:0; margin:0 }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  figcaption { font-size:.85rem; margin-top:.6rem; text-align:center; opacity:.8 }
+  #recording { scroll-margin-top:5rem; margin:3rem 0 1rem }
+  #recording p { margin:.8rem 0 1.2rem; line-height:1.8 }
+  video { aspect-ratio:16/10; background:#172e27; margin-bottom:1.2rem }
+  @media(max-width:550px) { .pair { grid-template-columns:1fr } }
+</style>
