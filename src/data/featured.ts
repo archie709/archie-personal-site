@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
 import type { Language } from '../i18n';
-import { markGoIntro, miniTigerIntro } from './projects';
+import { markGoIntro, miniTigerIntro, contestIntro } from './projects';
 import markGo from '../mark-go/hackathon.jpg';
 import trail from '../life/maclehose/water2.jpg'; // 自贩2
 import tiger from '../featured/tiger.png';
-import music from '../featured/music.png';
+import music from '../../source/song-contest/finale.jpg';
 import research from '../featured/research.png';
 import yunxiu from '../featured/yunxiu.webp';
 
@@ -18,7 +18,7 @@ export const featured: FeaturedPost[] = [
   { photo: markGo, label: { zh: 'Mark-Go', en: 'Mark-Go', ja: 'Mark-Go' }, href: markGoIntro },
   { photo: trail, label: { zh: '麦理浩径', en: 'MacLehose Trail', ja: 'マクリホース径' }, href: '/life/maclehose/' },
   { photo: tiger, label: { zh: 'MiniTiger', en: 'MiniTiger', ja: 'MiniTiger' }, href: miniTigerIntro },
-  { photo: music, label: { zh: '办一场歌赛', en: 'Song contest', ja: '歌の大会' } },
+  { photo: music, label: { zh: '办一场歌赛', en: 'Song contest', ja: '歌の大会' }, href: contestIntro },
   { photo: research, label: { zh: '科研项目', en: 'Research', ja: '研究' } },
   { photo: yunxiu, label: { zh: '云岫录', en: 'Yunxiu', ja: '雲岫録' }, href: '/projects/yunxiu/about/' },
 ];

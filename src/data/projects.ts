@@ -1,9 +1,15 @@
+import { frontmatter as contest } from '../../source/song-contest/index.md';
 import type { Language } from '../i18n';
 
 interface Project { id: string; title: string; detailPath?: string; description: string; methods?: string; evidence?: string; links: { label: string; href: string }[] }
+export const contestIntro = '/projects/song-contest/';
 export const markGoIntro = '/projects/mark-go/about/';
 export const miniTigerIntro = '/projects/minitiger/';
 export const miniTigerRepo = 'https://github.com/archie709/tiger';
+const contestLinks = (recap: string) => [
+  { label: recap + ' ↗', href: contest.recap },
+];
+
 // Add only confirmed methods, measured results and public resources here.
 export const projects: Record<Language, Project[]> = {
   zh: [
@@ -24,6 +30,7 @@ export const projects: Record<Language, Project[]> = {
       description: '买过一盒螺丝，接下来会买另一盒，还是一把螺丝刀？做 MiniTiger 时，我从给商品起名字开始，试着理解生成式推荐。',
       links: [{ label: 'GitHub ↗', href: miniTigerRepo }],
     },
+    { id: 'song-contest', title: '办一场歌赛', detailPath: contestIntro, description: '担任天津大学 i 唱音乐社社长期间，我和伙伴们办了两届校园十佳歌手大赛。这篇写第十七届，从两校区海选到求实会堂的决赛。', links: contestLinks('决赛回顾') },
     { id: 'agentic-search', title: 'Agentic Search：检索智能体', description: '关注检索智能体如何组织查询、获取证据，并让检索过程可以检查。', methods: '任务范围、检索策略与评估方法待补充。', evidence: '暂无可公开核验的评测结果。', links: [] },
     { id: 'computational-biology', title: 'CHO 细胞计算建模', description: '围绕 CHO 细胞与代谢模型的计算生物学工作。', methods: '模型来源、约束设置、研究问题与个人职责待补充。', evidence: '尚未提供可公开的研究结果与分析材料。', links: [] },
   ],
@@ -45,6 +52,7 @@ export const projects: Record<Language, Project[]> = {
       description: 'After a box of screws, what comes next? Another box or a screwdriver? Building MiniTiger got me thinking about how to name the things a model recommends.',
       links: [{ label: 'GitHub ↗', href: miniTigerRepo }],
     },
+    { id: 'song-contest', title: 'Behind a campus singing contest', detailPath: contestIntro, description: 'Organizing Tianjin University’s 17th campus singing contest, from auditions on two campuses to the final at Qiushi Hall. In Chinese.', links: contestLinks('Final recap') },
     { id: 'agentic-search', title: 'Agentic Search: a retrieval agent', description: 'Work on how a retrieval agent organizes queries, gathers evidence and makes its search process open to inspection.', methods: 'Task scope, retrieval strategies and evaluation methods are still to be documented.', evidence: 'No verifiable evaluation results are available to share yet.', links: [] },
     { id: 'computational-biology', title: 'Computational modeling of CHO cells', description: 'Computational biology work involving CHO cells and metabolic models.', methods: 'Model sources, constraints, research questions and my role are still to be documented.', evidence: 'Research results and supporting analyses are not yet available for publication.', links: [] },
   ],
@@ -66,6 +74,7 @@ export const projects: Record<Language, Project[]> = {
       description: 'ネジを一箱買ったら、次はもう一箱、それともドライバー？ MiniTiger を作りながら、生成型推薦で商品にどう名前を付けるかを考えました。',
       links: [{ label: 'GitHub ↗', href: miniTigerRepo }],
     },
+    { id: 'song-contest', title: '学内歌唱コンテストの舞台裏', detailPath: contestIntro, description: '天津大学の第17回歌唱コンテストを運営した記録。二つのキャンパスでの予選から求実会堂での決勝まで（中国語）。', links: contestLinks('決勝レポート') },
     { id: 'agentic-search', title: 'Agentic Search：検索エージェント', description: 'クエリの組み立てや根拠の収集など、検証可能な検索過程に関心を置いたプロジェクトです。', methods: '対象タスク、検索戦略、評価方法は整理中です。', evidence: '公開・検証できる評価結果はまだありません。', links: [] },
     { id: 'computational-biology', title: 'CHO細胞の計算モデリング', description: 'CHO細胞と代謝モデルを対象とする計算生物学の取り組みです。', methods: 'モデルの出典、制約条件、研究課題、担当範囲は整理中です。', evidence: '公開できる研究結果や解析資料はまだありません。', links: [] },
   ],
