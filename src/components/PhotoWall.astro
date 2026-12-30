@@ -12,7 +12,9 @@ const t = dictionary[language];
     const Frame = href ? 'a' : 'div';
     return <li>
       <Frame class="print" href={href}>
-        <Image src={photo} width={520} quality={85} loading="eager" alt="" />
+        {typeof photo === 'string'
+          ? <img class="diagram" src={photo} alt="" />
+          : <Image src={photo} width={520} quality={85} loading="eager" alt="" />}
         <span>{label[language]}{!href && <small>{t.upcoming}</small>}</span>
       </Frame>
     </li>;
@@ -47,6 +49,7 @@ const t = dictionary[language];
   }
   img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
   li:nth-child(2) img { aspect-ratio: .88; }
+  img.diagram { object-fit: contain; }
   span { display: flex; align-items: center; justify-content: center; gap: 1cqw;
     min-height: 7cqw; font: 500 clamp(10px, 3cqw, 18px)/1.25 var(--serif); text-align: center; }
   small { font: 400 clamp(9px, 2.3cqw, 13px)/1.2 var(--sans); color: var(--muted); }

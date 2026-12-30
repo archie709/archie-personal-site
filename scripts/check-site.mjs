@@ -52,7 +52,7 @@ for (const route of languageRoutes) {
       assert.doesNotMatch(html, /class="(header-controls|language-menu|identity|personal-intro|research-focus|cv-section)"|href="\/cv\//);
       const wall = html.match(/<ul class="wall"[^>]*>([\s\S]*?)<\/ul>/);
       assert.equal(wall?.[1].match(/<img\b/g)?.length, 6);
-      for (const href of ['/projects/mark-go/about/', '/projects/minitiger/', '/projects/song-contest/', '/life/maclehose/']) {
+      for (const href of ['/projects/mark-go/about/', '/projects/minitiger/', '/projects/song-contest/', '/projects/cho-sec/', '/life/maclehose/']) {
         assert.ok(wall[1].includes(`href="${href}"`));
       }
     } else {

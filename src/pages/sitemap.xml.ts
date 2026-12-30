@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config';
-import { markGoIntro, miniTigerIntro, contestIntro } from '../data/projects';
+import { markGoIntro, miniTigerIntro, contestIntro, researchIntro } from '../data/projects';
 import { languages, homePath, thoughtsPath, articlePath, htmlLanguages } from '../i18n';
 import { publishedThoughts, articleLanguages } from '../lib/content';
 
@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
     row('/projects/yunxiu/about/', [{ language: 'zh', href: '/projects/yunxiu/about/' }]);
     row('/projects/mark-go/', [{ language: 'zh', href: '/projects/mark-go/' }]);
     row(markGoIntro, [{ language: 'zh', href: markGoIntro }]);
+    row(researchIntro, [{ language: 'zh', href: researchIntro }]);
     row(contestIntro, [{ language: 'zh', href: contestIntro }]);
     row(miniTigerIntro, [{ language: 'zh', href: miniTigerIntro }]);
     row('/life/maclehose/', [{ language: 'zh', href: '/life/maclehose/' }]);

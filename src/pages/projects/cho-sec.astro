@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { researchIntro } from '../../data/projects';
+import { Content, frontmatter } from '../../../source/cho-sec/index.md';
+---
+<Layout language="zh" kind="project" title={frontmatter.title} description={frontmatter.description}
+  links={{ zh: researchIntro, en: '/en/#computational-biology', ja: '/ja/#computational-biology' }}
+  alternatives={[{ language: 'zh', href: researchIntro }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <h1>{frontmatter.title}</h1>
+      <p class="muted">{frontmatter.subtitle}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <a class="back-link" href="/#computational-biology">← 返回项目列表</a>
+  </article>
+</Layout>
