@@ -11,6 +11,7 @@ import { publishedThoughts } from '../lib/content';
 interface Props { language: Language }
 const { language } = Astro.props;
 const t = dictionary[language];
+const visibleProjects = projects[language].filter(project => project.id !== 'agentic-search');
 const recent = (await publishedThoughts(language)).slice(0, 3);
 const schoolLogos = {
   tsinghua: { src: '/images/education/tsinghua.png', width: 654, height: 116 },
@@ -34,7 +35,7 @@ const schoolLogos = {
     </section>
     <section class="home-section" aria-labelledby="projects">
       <h2 class="section-title" id="projects">{t.practice}</h2>
-      <div class="project-list">{projects[language].map(project => <article class="project" id={project.id}>
+      <div class="project-list">{visibleProjects.map(project => <article class="project" id={project.id}>
         <h3>{project.detailPath ? <a href={project.detailPath}>{project.title}</a> : project.title}</h3><p>{project.description}</p>
         {(project.methods || project.evidence) && <dl>
           {project.methods && <div><dt>{t.methods}</dt><dd>{project.methods}</dd></div>}

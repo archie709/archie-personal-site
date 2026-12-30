@@ -1,12 +1,12 @@
-# Legacy V1 links. Cloudflare Pages serves these as permanent redirects.
+# Legacy V1 links.
 /about / 301
 /about/ / 301
 /work /#projects 301
 /work/ /#projects 301
 /work/minitiger /#minitiger 301
 /work/minitiger/ /#minitiger 301
-/work/agentic-search /#agentic-search 301
-/work/agentic-search/ /#agentic-search 301
+/work/agentic-search /#projects 302
+/work/agentic-search/ /#projects 302
 /work/computational-biology /#computational-biology 301
 /work/computational-biology/ /#computational-biology 301
 /notes /thoughts/ 301

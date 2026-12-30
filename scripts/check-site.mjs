@@ -48,6 +48,7 @@ for (const route of languageRoutes) {
     assert.ok(html.includes(`<html lang="${route.lang}">`), `Incorrect lang: ${route.prefix}${page}`);
     assert.doesNotMatch(html, /href="\/(work|notes|journal|about)\//, 'Old navigation remains');
     if (page === 'index.html') {
+      assert.doesNotMatch(html, /agentic[- ]search/i);
       assert.match(html, /<h1 class="wordmark">Archie<\/h1>/);
       assert.doesNotMatch(html, /class="(header-controls|language-menu|identity|personal-intro|research-focus|cv-section)"|href="\/cv\//);
       const wall = html.match(/<ul class="wall"[^>]*>([\s\S]*?)<\/ul>/);
@@ -78,7 +79,10 @@ for (const draft of ['organizing-a-campus-singing-contest']) {
   assert.ok(!sitemap.includes(draft));
   for (const file of files) assert.ok(!(await readFile(file, 'utf8')).includes(draft), `Draft leaked into ${file}`);
 }
-for (const [source, target] of [['/about/', '/'], ['/work/', '/#projects'], ['/work/minitiger/', '/#minitiger'], ['/work/agentic-search/', '/#agentic-search'], ['/work/computational-biology/', '/#computational-biology'], ['/notes/*', '/thoughts/'], ['/journal/*', '/thoughts/']]) {
+for (const source of ['/work/agentic-search', '/work/agentic-search/']) {
+  assert.ok(redirects.includes(`${source} /#projects 302`));
+}
+for (const [source, target] of [['/about/', '/'], ['/work/', '/#projects'], ['/work/minitiger/', '/#minitiger'], ['/work/computational-biology/', '/#computational-biology'], ['/notes/*', '/thoughts/'], ['/journal/*', '/thoughts/']]) {
   assert.ok(redirects.includes(`${source} ${target} 301`), `Missing redirect: ${source}`);
   const [pathname, anchor] = target.split('#');
   const targetHTML = await read(path.join(pathname, 'index.html'));
