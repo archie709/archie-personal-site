@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { contestIntro } from '../../data/projects';
+import { Content, frontmatter } from '../../../source/song-contest/index.md';
+---
+<Layout language="zh" kind="project" title={frontmatter.title} description={frontmatter.description}
+  links={{ zh: contestIntro, en: '/en/#song-contest', ja: '/ja/#song-contest' }}
+  alternatives={[{ language: 'zh', href: contestIntro }]}>
+  <article class="reading-shell">
+    <header class="article-header">
+      <h1>{frontmatter.title}</h1>
+      <p class="muted">{frontmatter.subtitle}</p>
+      <nav aria-label="i 唱音乐社公众号推送">
+        <a class="text-link" href={frontmatter.recap}>决赛回顾 ↗</a>
+      </nav>
+    </header>
+    <div class="prose"><Content /></div>
+    <a class="back-link" href="/#song-contest">← 返回项目列表</a>
+  </article>
+</Layout>
+<style>
+  .article-header { margin-bottom: 24px; }
+  .article-header p { margin-block: 10px 16px; }
+  nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  .prose :global(img) { width: 100%; }
+</style>
